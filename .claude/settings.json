@@ -1,6 +1,42 @@
 {
-  "extraKnownMarketplaces": {
-    "nordbriselabs": { "source": { "source": "github", "repo": "nordbriselabs/harness", "ref": "spike/plugin-load" } }
-  },
-  "enabledPlugins": { "harness@nordbriselabs": true }
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|Monitor)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/harness/hooks/guard-entry.mjs\""
+          }
+        ]
+      },
+      {
+        "matcher": "^(Edit|Write|NotebookEdit|MultiEdit)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/harness/hooks/guard-entry.mjs\""
+          }
+        ]
+      },
+      {
+        "matcher": "^(WebFetch|WebSearch)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/harness/hooks/guard-entry.mjs\""
+          }
+        ]
+      },
+      {
+        "matcher": "^[Mm][Cc][Pp]__.*[Gg][Ii][Tt][Hh][Uu][Bb].*__",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/harness/hooks/guard-entry.mjs\""
+          }
+        ]
+      }
+    ]
+  }
 }
