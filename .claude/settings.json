@@ -1,6 +1,0 @@
-{
-  "extraKnownMarketplaces": {
-    "nordbriselabs": { "source": { "source": "github", "repo": "nordbriselabs/harness", "ref": "spike/plugin-load" } }
-  },
-  "enabledPlugins": { "harness@nordbriselabs": true }
-}
